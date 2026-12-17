@@ -1,19 +1,19 @@
-import { Garantia } from "../components/Garantia";
-import { Misionvision } from "../components/Misionvision";
 import { Navbar } from "../components/Navbar";
-import { NuestroEquipo } from "../components/NuestroEquipo";
-import { SobreNosotros } from "../components/Sobrenosotros";
+import { SobreNosotros } from "../components/Ayudame/Sobrenosotros";
 import { Footer } from "../components/Footer";
+import { LineaDeTiempo } from "../components/Ayudame/linea";
+import { LoQueAprendi } from "../components/Ayudame/aprendido";
+import { EntidadesColaboro } from "../components/Ayudame/entidades";
+
 
 export const PaginaNosotros = () => {
   return (
     <>
-      <Navbar />
+      <Navbar /><br /><br /><br />
       <SobreNosotros />
-      <Misionvision />
-      <NuestroEquipo />
-      <br />
-      <Garantia />
+      <LineaDeTiempo />
+      <LoQueAprendi />
+      <EntidadesColaboro />
       <Footer />
     </>
   );

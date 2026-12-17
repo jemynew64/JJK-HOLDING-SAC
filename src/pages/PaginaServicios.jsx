@@ -1,13 +1,22 @@
 import { Navbar } from "../components/Navbar";
-import { Servicios } from "../components/Servicios";
 import { Footer } from "../components/Footer";
+import { ConsultoriaEmpresarial } from "../components/Servicios/carta1";
+import { MiFormaDeTrabajar } from "../components/Servicios/formatrabajo";
+import { Misionvision } from "../components/Servicios/unete";
+
+
 
 export const PaginaServicios = () => {
   return (
     <>
       <div className="">
-        <Navbar />
-        <Servicios />
+        <Navbar /><br /><br /> 
+         <ConsultoriaEmpresarial />
+ 
+        <MiFormaDeTrabajar />
+        <Misionvision />
+
+
         <Footer />
       </div>
     </>

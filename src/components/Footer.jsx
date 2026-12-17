@@ -1,98 +1,97 @@
 export const Footer = () => {
   return (
-    <footer className="bg-white dark:bg-white-900">
-      <div className="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
-        {/* Contenedor con diseño de 3 columnas responsivas */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
-          {/* Columna: Logo */}
-          <div className="flex flex-col justify-center items-center lg:justify-start">
+    <footer className="bg-white font-alata">
+      <div className="mx-auto w-full max-w-screen-xl p-6 py-8">
+        
+        {/* GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14 items-start">
+
+          {/* COLUMNA 1: LOGO + REDES */}
+          <div className="flex flex-col items-center lg:items-start">
             <img
-              src="images/inicio/Logo.png"
-              className="h-24 w-auto" // Aumentando el tamaño del logo
-              alt="JJK Holding Logo"
+            src="images/inisio/Logo.png"
+              className="h-16 w-auto"
+              alt="Máximo Kinast Logo"
             />
-            {/* Redes sociales debajo del logo */}
-            <div className="flex space-x-4 mt-4">
+
+            <div className="flex space-x-4 mt-6">
               <a
-                href="https://www.facebook.com/issegur/videos/jjk-holding-sac-empresa-premiada-en-los-premios-issegur-2024-empresas-m%C3%A1s-segura/987468322764398/?locale=tl_PH"
+                href="https://www.facebook.com/neuroventasconmaximokinast/?locale=es_LA"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img
-                  src="images/inicio/facebook.png"
-                  alt="Facebook"
-                  className="h-8 w-8"
-                />
+                <img src="images/inisio/facebook.png" alt="Facebook" className="h-8 w-8" />
               </a>
+
               <a
-                href="https://pe.linkedin.com/company/jjk-holding-sac"
+                href="https://www.linkedin.com/in/maximokinast/?originalSubdomain=pe"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img
-                  src="images/inicio/linkedin.png"
-                  alt="LinkedIn"
-                  className="h-8 w-8"
-                />
+                <img src="images/inisio/linkedin.png" alt="LinkedIn" className="h-8 w-8" />
               </a>
+
               <a
-                href="https://pe.indeed.com/cmp/Jjk-Holding-S.a.c."
+                href="https://x.com/MaximoKinast?s=20"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <img
-                  src="images/inicio/twitter.png"
-                  alt="Twitter"
-                  className="h-8 w-8"
-                />
+                <img src="images/inisio/twitter.png" alt="Twitter" className="h-8 w-8" />
               </a>
             </div>
           </div>
 
-          {/* Columna: Contáctanos */}
+          {/* COLUMNA 2: CONTACTO */}
           <div className="text-center lg:text-left">
-            <h2 className="mb-6 text-sm font-semibold text-gray-800 uppercase dark:text-dark ">
-              CONTACTANOS
+            <h2 className="mb-6 text-base font-semibold text-gray-900 uppercase">
+              Contáctame
             </h2>
-            <ul className="text-dark-800 dark:text-gray-800 font-medium">
-              <li className="mb-4">
-                <a
-                  href="mailto:holdingjjk@gmail.com"
-                  className="hover:underline"
-                >
-                  holdingjjk@gmail.com
+
+            <ul className="text-gray-700 text-base space-y-4">
+              <li>
+                <a href="mailto:info@maximokinast.com" className="hover:underline">
+                  info@maximokinast.com
                 </a>
               </li>
+
               <li>
-                <a href="#" className="hover:underline">
-                  Calle Olivos Mz P Lote 18 - ATE, 2do piso, LIMA,
-                  <br /> Lima 15494, PE
-                </a>
+                Elias Aguirre 180, Miraflores <br />
+                Playa de Estacionamiento al frente<br /><br />
+                969 455 631
               </li>
             </ul>
           </div>
 
-          {/* Columna: Lima, Lima */}
+          {/* COLUMNA 3: COMUNIDAD */}
           <div className="text-center lg:text-left">
-            <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-dark">
-              LIMA, Lima
+            <h2 className="mb-6 text-base font-bold text-gray-900 uppercase">
+              Únete a nuestra comunidad
             </h2>
-            <ul className="text-dark-80 dark:text-gray-800 font-medium">
-              <li className="mb-4">
-                <p>
-                  <a href="#" className="hover:underline">
-                    Optimizando la cadena logistica para satisfacer demandas
-                    <br />
-                    nacionales e internacionales.
-                  </a>
-                </p>
-              </li>
-            </ul>
+
+            <p className="text-gray-700 text-base mb-4">
+              El cambio que necesitas está a un click, <br />
+              con impacto nacional e internacional.
+            </p>
+
+            {/* BOTÓN AJUSTADO */}
+            <a
+              href="https://chat.whatsapp.com/KNLre4lTHhvDM0cx88pJ2q"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-4 py-2 bg-[#D9D9D9] text-black text-sm
+                         font-medium rounded-md hover:bg-gray-300 transition"
+            >
+              Unirse al grupo
+            </a>
           </div>
         </div>
-        <hr className="my-6 border-dark-200 sm:mx-auto dark:border-gray-500 lg:my-8" />
-        <span className="block text-sm text-dark-500 sm:text-center dark:text-gray-700">
-          © 2024 JJK HOLDING SAC. Todos los derechos reservados.
+
+        {/* DIVISOR */}
+        <hr className="my-4 border-gray-300" />
+
+        {/* COPYRIGHT */}
+        <span className="block text-base text-gray-600 text-center sm:text-right">
+          © 2025 | Máximo Kinast Avilés | Todos los derechos reservados.
         </span>
       </div>
     </footer>

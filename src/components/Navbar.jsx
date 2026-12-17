@@ -3,76 +3,259 @@ import { Link, useLocation } from "react-router-dom";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation(); // Hook para obtener la ruta actual
-
-  // Lista de rutas y etiquetas
-  const links = [
-    { label: "INICIO", path: "/inicio" },
-    { label: "NOSOTROS", path: "/nosotros" },
-    { label: "SERVICIOS", path: "/servicios" },
-    { label: "CLIENTES", path: "/contacto" },
-  ];
+  const [openAyuda, setOpenAyuda] = useState(false);
+  const [openBlogs, setOpenBlogs] = useState(false);
+  const location = useLocation();
 
   return (
-    <nav className="border-b-2 border-gray-200 relative">
-      <div className="flex flex-wrap items-center justify-center p-4 gap-8">
-        {/* Logo */}
-        <Link to="/" className="flex flex-row items-center md:flex-row">
-          <img src="images/inicio/Logo.png" className="h-12 mr-12" alt="Logo" />
-          <span className="text-xl font-semibold text-black text-center md:text-left">
-            JJK HOLDING SAC
-          </span>
+    <nav className="border-b border-gray-200 fixed w-full z-20 top-0 bg-white">
+      <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        {/* LOGO */}
+        <Link to="/" className="flex items-center space-x-3">
+          <img src="images/inisio/Logo.png" className="h-12" alt="Logo" />
         </Link>
 
-        {/* Navbar Toggle */}
+        {/* BOTÓN MOBILE */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 w-10 h-10 text-gray-500 rounded-lg focus:ring-2 focus:ring-gray-200 transition-all duration-300 ease-in-out transform hover:bg-green-300"
-          aria-expanded={isOpen}
+          onClick={() => {
+            const next = !isOpen;
+            setIsOpen(next);
+            if (!next) {
+              setOpenAyuda(false);
+              setOpenBlogs(false);
+            }
+          }}
+          className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded md:hidden hover:bg-gray-100"
         >
-          <svg
-            className="w-5 h-5"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 17 14"
-          >
+          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24">
             <path
               stroke="currentColor"
               strokeLinecap="round"
-              strokeLinejoin="round"
               strokeWidth="2"
-              d="M1 1h15M1 7h15M1 13h15"
+              d="M5 7h14M5 12h14M5 17h14"
             />
           </svg>
         </button>
 
-        {/* Navbar Links */}
-        <div
-          className={`${
-            isOpen ? "block" : "hidden"
-          } absolute top-full left-0 w-full bg-white md:block md:w-auto md:relative md:top-0 md:bg-white md:border-none transition-all duration-300 ease-in-out z-50`}
-        >
-          <ul className="flex flex-col md:flex-row md:space-x-8 p-4 md:p-0 rounded-lg">
-            {links.map(({ label, path }) => (
-              <li key={label}>
-                <Link
-                  to={path}
-                  className={`block py-2 px-3 text-black transition-all duration-300 ease-in-out ${
-                    location.pathname === path
-                      ? "font-bold underline text-green-500"
-                      : "hover:bg-green-400 hover:text-white"
+        {/* LINKS */}
+        <div className={`${isOpen ? "block" : "hidden"} w-full md:block md:w-auto`}>
+          <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border rounded md:flex-row md:space-x-8 md:mt-0 md:border-0 bg-gray-50 md:bg-white">
+            {/* Inicio */}
+            <li>
+              <Link
+                to="/"
+                className={`block py-2 px-3 rounded md:p-0 transition
+                  ${
+                    location.pathname === "/"
+                      ? "text-gray-400 cursor-default"
+                      : "text-gray-900 hover:bg-gray-100 hover:text-yellow-600 md:hover:bg-transparent"
                   }`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+              >
+                Inicio
+              </Link>
+            </li>
+
+            {/* Ayúdame a Ayudar */}
+            <li>
+              <Link
+                to="/nosotros"
+                className={`block py-2 px-3 rounded md:p-0 transition
+                  ${
+                    location.pathname === "/nosotros"
+                      ? "text-gray-400 cursor-default"
+                      : "text-gray-900 hover:bg-gray-100 hover:text-yellow-600 md:hover:bg-transparent"
+                  }`}
+              >
+                Ayúdame a Ayudar
+              </Link>
+            </li>
+
+            {/* Cómo puedo ayudarte */}
+            <li className="relative">
+              <button
+                onClick={() => {
+                  setOpenAyuda(!openAyuda);
+                  setOpenBlogs(false);
+                }}
+                className="flex items-center gap-1 w-full py-2 px-3 rounded md:p-0 text-gray-900 hover:bg-gray-100 hover:text-yellow-600 md:hover:bg-transparent"
+              >
+                Cómo puedo ayudarte
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24">
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="m19 9-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              {openAyuda && (
+                <div className="md:absolute md:left-0 md:top-full md:mt-2 w-full md:w-80 bg-white border border-gray-200 shadow-lg rounded z-50">
+                  <ul className="p-2 text-sm font-medium text-gray-700">
+                    <li>
+                      <Link
+                        to="/servicios"
+                        onClick={() => {
+                          setOpenAyuda(false);
+                          setOpenBlogs(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Eres Emprendedor o Empresario
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/servicios2"
+                        onClick={() => {
+                          setOpenAyuda(false);
+                          setOpenBlogs(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Eres un CEO de una ONG o Colectivo Humanitario
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/servicios3"
+                        onClick={() => {
+                          setOpenAyuda(false);
+                          setOpenBlogs(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Eres un CEO de un colectivo que luche por causas justas
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </li>
+
+            {/* Eventos */}
+            <li>
+              <Link
+                to="/eventos"
+                className={`block py-2 px-3 rounded md:p-0 transition
+                  ${
+                    location.pathname === "/eventos"
+                      ? "text-gray-400 cursor-default"
+                      : "text-gray-900 hover:bg-gray-100 hover:text-yellow-600 md:hover:bg-transparent"
+                  }`}
+              >
+                Eventos
+              </Link>
+            </li>
+
+            {/* Blogs */}
+            <li className="relative">
+              <button
+                onClick={() => {
+                  setOpenBlogs(!openBlogs);
+                  setOpenAyuda(false);
+                }}
+                className="flex items-center gap-1 w-full py-2 px-3 rounded md:p-0 text-gray-900 hover:bg-gray-100 hover:text-yellow-600 md:hover:bg-transparent"
+              >
+                Blogs
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24">
+                  <path
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="m19 9-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              {openBlogs && (
+                <div className="md:absolute md:left-0 md:top-full md:mt-2 w-full md:w-72 bg-white border border-gray-200 shadow-lg rounded z-50">
+                  <ul className="p-2 text-sm font-medium text-gray-700">
+                    <li>
+                      <Link
+                        to="/universidades"
+                        onClick={() => {
+                          setOpenBlogs(false);
+                          setOpenAyuda(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Universidades y cursos gratis
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        to="/libros"
+                        onClick={() => {
+                          setOpenBlogs(false);
+                          setOpenAyuda(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Libros gratis
+                      </Link>
+                    </li>
+                    <li>
+  <Link
+    to="/nuevas-conversaciones-alucinantes"
+    onClick={() => {
+      setOpenBlogs(false);
+      setOpenAyuda(false);
+      setIsOpen(false);
+    }}
+    className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+  >
+    Nuevas Conversaciones Alucinantes
+  </Link>
+</li>
+                    <li>
+                      <Link
+                        to="/entrevistas"
+                        onClick={() => {
+                          setOpenBlogs(false);
+                          setOpenAyuda(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Entrevistas y reconocimientos
+                      </Link>
+                    </li>
+
+                    {/* ✅ NUEVO: Neuroliderazgo */}
+                    <li>
+                      <Link
+                        to="/nls"
+                        onClick={() => {
+                          setOpenBlogs(false);
+                          setOpenAyuda(false);
+                          setIsOpen(false);
+                        }}
+                        className="block p-2 rounded hover:bg-gray-100 hover:text-yellow-600"
+                      >
+                        Neuroliderazgo Social
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              )}
+            </li>
+
+            {/* Conectemos */}
             <li>
               <Link
                 to="/contactos"
-                className="block py-2 px-3 text-white bg-green-500 rounded hover:bg-green-600 transition-all duration-300 ease-in-out"
+                className="block py-2 px-4 rounded-lg bg-yellow-500 text-white hover:bg-yellow-600 transition md:py-1 md:px-4"
               >
-                CONTACTANOS
+                Conectemos
               </Link>
             </li>
           </ul>
